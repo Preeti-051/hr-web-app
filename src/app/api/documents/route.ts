@@ -73,7 +73,9 @@ export async function POST(req: NextRequest) {
       throw new AppError("File size must not exceed 5MB", 400);
     }
 
-    const uploadDir = path.resolve(process.cwd(), process.env.UPLOAD_DIR || "./uploads");
+    const uploadDir = process.env.VERCEL
+      ? "/tmp/vellum-uploads"
+      : path.join(/*turbopackIgnore: true*/ process.cwd(), "uploads");
     await fs.mkdir(uploadDir, { recursive: true });
 
     const ext = path.extname(file.name) || ".bin";

@@ -21,7 +21,9 @@ export async function GET(
       throw new AppError("Forbidden", 403);
     }
 
-    const uploadDir = path.resolve(process.cwd(), process.env.UPLOAD_DIR || "./uploads");
+    const uploadDir = process.env.VERCEL
+      ? "/tmp/vellum-uploads"
+      : path.join(/*turbopackIgnore: true*/ process.cwd(), "uploads");
     const fullPath = path.join(uploadDir, path.basename(doc.storagePath));
 
     const fileBuffer = await fs.readFile(fullPath);
